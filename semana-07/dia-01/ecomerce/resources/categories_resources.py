@@ -26,3 +26,18 @@ class CategoryResource(Resource):
          return {
             "msg": "Hubo un error en el servidor"
          }, 500
+
+   def get(self):
+      try:
+         categories = CategoryModel.query.filter_by(is_active=True)
+         result = []
+         for category in categories:
+            result.append(category.to_json())
+         return {
+            "msg": "Respuesta exitosa",
+            "data": result
+         }
+      except Exception:
+         return {
+            "msg": "Hubo un error en el servidor"
+         }, 500

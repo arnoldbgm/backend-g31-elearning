@@ -11,3 +11,10 @@ class CategoryModel(db.Model):
 
    # Relacion
    products = relationship("ProductModel", back_populates="categories" )
+
+   def to_json(self):
+      return {
+         "id": self.id,
+         "name": self.name,
+         "is_active": self.is_active
+      }
