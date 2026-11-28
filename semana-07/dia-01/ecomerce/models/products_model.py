@@ -1,5 +1,5 @@
 from sqlalchemy import Integer, String, Text, DECIMAL, Boolean, ForeignKey
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 from db import db
 
 class ProductModel(db.Model):
@@ -18,3 +18,7 @@ class ProductModel(db.Model):
 
    # LLave Foranea
    category_id:Mapped[int] = mapped_column(ForeignKey('categories.id'), nullable=False)
+
+   # Relacion
+   categories = relationship("CategoryModel", back_populates="products")
+   sale_details = relationship("SaleDetailModel", back_populates="products")

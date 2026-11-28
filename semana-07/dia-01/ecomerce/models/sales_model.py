@@ -1,5 +1,5 @@
 from sqlalchemy import Integer, String, DECIMAL, Enum as SQLEnum, DateTime, func, ForeignKey
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 from db import db
 
 # Para crear un Enum
@@ -23,3 +23,7 @@ class SaleModel(db.Model):
 
    # LLave foranea
    customer_id:Mapped[int] = mapped_column(ForeignKey("customers.id"), nullable=False)
+
+   # Relacion
+   customers = relationship("CustomerModel", back_populates="sales")
+   sale_details = relationship("SaleDetailModel", back_populates="sales")

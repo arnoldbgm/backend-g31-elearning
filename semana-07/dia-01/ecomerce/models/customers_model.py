@@ -1,5 +1,5 @@
 from sqlalchemy import Integer, String
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 from db import db
 
 class CustomerModel(db.Model):
@@ -11,3 +11,6 @@ class CustomerModel(db.Model):
    email: Mapped[str] = mapped_column(String, nullable=False, unique=True)
    document_number: Mapped[str] = mapped_column(String(8), nullable=False, unique=True)
    address: Mapped[str] = mapped_column(String, nullable=False)
+
+   # Relacion
+   sales = relationship("SaleModel", back_populates="customers")
