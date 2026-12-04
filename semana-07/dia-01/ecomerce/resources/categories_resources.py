@@ -46,7 +46,7 @@ class CategoryResource(Resource):
 class OneCategoryResource(Resource):
    def get(self, id):
       try:
-         one_category = CategoryModel.query.get(id) # Solo devuelve un registro
+         one_category = CategoryModel.query.filter_by(id=id, is_active=True).first()
 
          if not one_category:
             return {

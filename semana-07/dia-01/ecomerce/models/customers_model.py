@@ -14,3 +14,13 @@ class CustomerModel(db.Model):
 
    # Relacion
    sales = relationship("SaleModel", back_populates="customers")
+
+   def to_json(self):
+      return {
+         "id": self.id,
+         "name": self.name,
+         "last_name": self.last_name,
+         "email": self.email,
+         "document_number": self.document_number,
+         "address": self.address
+      }

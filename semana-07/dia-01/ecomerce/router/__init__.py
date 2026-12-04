@@ -1,6 +1,8 @@
 from flask_restful import Api
-from resources import CategoryResource, RolResource
+from resources import CategoryResource, RolResource, OneCategoryResource, CustomerResource
 
 def register_routes(api: Api):
     api.add_resource(CategoryResource,"/api/v1/category")
     api.add_resource(RolResource,"/api/v1/roles")
+    api.add_resource(OneCategoryResource,"/api/v1/category/<int:id>")
+    api.add_resource(CustomerResource,"/api/v1/customers")

@@ -3,3 +3,5 @@
 from .user import UserCreate, UserResponse
 from .categories_schemas import CategorySchema
 from .roles_schemas import RolesSchemas
+from .customers_schemas import CustomerSchema
+from .products_schemas import ProductSchema
