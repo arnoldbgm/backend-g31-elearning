@@ -41,3 +41,67 @@ class CategoryResource(Resource):
          return {
             "msg": "Hubo un error en el servidor"
          }, 500
+
+
+class OneCategoryResource(Resource):
+   def get(self, id):
+      try:
+         one_category = CategoryModel.query.get(id) # Solo devuelve un registro
+
+         if not one_category:
+            return {
+               "msg":" Categoria no encontrada"
+            }
+
+         return one_category.to_json()
+      except Exception:
+         return {
+            "msg": "Hubo un error en el servidor"
+         }, 500
+
+   def delete(self, id):
+      try:
+         one_category = CategoryModel.query.get(id)
+
+         if not one_category:
+            return {
+               "msg": "Categoria no encontrada"
+            }
+
+         one_category.is_active = False
+         db.session.commit()
+
+         return {
+            "msg": "Categoria eliminada exitosamente"
+         },200
+      except Exception:
+         return {
+            "msg": "Hubo un error en el servidor"
+         }, 500
+
+   def put(self, id):
+      try:
+         one_category = CategoryModel.query.get(id)
+
+         if not one_category:
+            return {
+               "msg": "Categoria no encontrada"
+            }
+
+         data = request.get_json() #Capturamos el JSON que nos envian
+         validated_data = CategorySchema(name=data["name"]) # Validada
+         one_category.name = validated_data.name #Actualizacion
+         db.session.commit() 
+
+         return {
+            "msg": "Actualizacion exitosa",
+            "data": one_category.to_json()
+         }
+      except ValidationError as e:
+         return {
+            "msg": e.errors()
+         }, 400
+      except Exception:
+         return {
+            "msg": "Hubo un error en el servidor"
+         }, 500
