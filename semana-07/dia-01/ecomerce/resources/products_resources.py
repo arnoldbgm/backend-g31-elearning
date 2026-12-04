@@ -2,6 +2,9 @@ from flask import request
 from flask_restful import Resource
 from db import db
 from schemas import ProductSchema
+from utils import CloudinaryHelper
+
+cloudinary_helper = CloudinaryHelper()
 
 class ProductResource(Resource):
    def post(self):
@@ -16,7 +19,11 @@ class ProductResource(Resource):
                "msg": "La imagen es obligatoria"
             },400
 
-         
+         cloudinary_helper.upload_images(image)
+
+         return {
+            "msg": "Imagen subida exitosamente"
+         }
          
       except Exception:
          return {
