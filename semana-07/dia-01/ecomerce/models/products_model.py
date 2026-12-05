@@ -22,3 +22,22 @@ class ProductModel(db.Model):
    # Relacion
    categories = relationship("CategoryModel", back_populates="products")
    sale_details = relationship("SaleDetailModel", back_populates="products")
+
+   def to_json(self):
+      return {
+         "id": self.id,
+         "name": self.name,
+         "code": self.code,
+         "description": self.description,
+         "image": self.image,
+         "brand": self.brand,
+         "size": self.size,
+         "price": float(self.price),
+         "stock": self.stock,
+         "is_active": self.is_active,
+         "category": {
+            "id": self.categories.id,
+            "name": self.categories.name,
+            "is_active":self.categories.is_active
+         }
+      }
