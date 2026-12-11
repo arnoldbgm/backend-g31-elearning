@@ -5,3 +5,4 @@ from .categories_resources import CategoryResource, OneCategoryResource
 from .roles_resources import RolResource
 from .customers_resources import CustomerResource
 from .products_resources import ProductResource
+from .sales_resources import SaleResource
