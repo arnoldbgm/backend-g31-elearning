@@ -6,4 +6,4 @@ from .roles_resources import RolResource
 from .customers_resources import CustomerResource
 from .products_resources import ProductResource
 from .sales_resources import SaleResource
-from .users_resources import RegisterResource
+from .users_resources import RegisterResource, LoginResource

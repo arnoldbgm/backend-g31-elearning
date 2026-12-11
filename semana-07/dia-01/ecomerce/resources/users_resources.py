@@ -1,7 +1,7 @@
 from flask_restful import Resource
 from flask import request
 from db import db
-from schemas import UserRegisterSchema
+from schemas import UserRegisterSchema, UserLoginSchema
 from models import UserModel
 import bcrypt
 
@@ -33,7 +33,8 @@ class RegisterResource(Resource):
             name=validated_data.name,
             last_name=validated_data.last_name,
             email=validated_data.email,
-            password=final_password
+            password=final_password,
+            role_id=2
          )
 
          db.session.add(new_user)
@@ -42,6 +43,39 @@ class RegisterResource(Resource):
          return {
             "msg": "Usuario creado exitosamente"
          }, 200
+
+      except Exception:
+         return {
+            "msg": "Hubo un error en el servidor"
+         }, 500
+
+class LoginResource(Resource):
+   def post(self):
+      try:
+         data = request.get_json()
+         validated_data = UserLoginSchema(**data)
+
+         # 01. Validar la existencia del usuario
+         user = UserModel.query.filter_by(email=validated_data.email).first()
+
+         if not user:
+            return {
+               "msg": "Email o password invalido"
+            }, 401
+
+         # 02. Validar la contraseña
+         bytes_password = validated_data.password.encode("utf-8")
+         bytes_hashed_password = user.password.encode("utf-8")
+         password_verified = bcrypt.checkpw(bytes_password, bytes_hashed_password)
+
+         if not password_verified:
+            return {
+               "msg": "Email o password invalido"
+            }, 401
+
+         return {
+            "msg": "Inicio de sesion exitoso"
+         }
 
       except Exception:
          return {

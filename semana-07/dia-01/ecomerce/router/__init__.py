@@ -5,7 +5,8 @@ from resources import (CategoryResource,
                        CustomerResource, 
                        ProductResource, 
                        SaleResource, 
-                       RegisterResource)
+                       RegisterResource,
+                       LoginResource)
 
 
 def register_routes(api: Api):
@@ -16,3 +17,4 @@ def register_routes(api: Api):
     api.add_resource(ProductResource, "/api/v1/products")
     api.add_resource(SaleResource, "/api/v1/sales")
     api.add_resource(RegisterResource, "/api/v1/register")
+    api.add_resource(LoginResource,"/api/v1/login")

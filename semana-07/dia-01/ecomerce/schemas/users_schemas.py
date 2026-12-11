@@ -5,3 +5,7 @@ class UserRegisterSchema(BaseModel):
    last_name:str
    email:EmailStr
    password:str = Field(min_length=6)
+
+class UserLoginSchema(BaseModel):
+   email:EmailStr
+   password:str = Field(min_length=6)
