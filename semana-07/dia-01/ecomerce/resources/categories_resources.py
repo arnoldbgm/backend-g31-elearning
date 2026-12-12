@@ -4,6 +4,8 @@ from flask import request # Esto siempre se importa
 from schemas import CategorySchema
 from pydantic import ValidationError
 from models import CategoryModel
+# from flask_jwt_extended import jwt_required
+from utils import role_required, ADMINISTRADOR, USUARIO
 # Se requiere un Resource del tipo POST, para insertar informacion en la BD
 # Para crear tu resource(controlador) 🧠
 class CategoryResource(Resource):
@@ -27,6 +29,7 @@ class CategoryResource(Resource):
             "msg": "Hubo un error en el servidor"
          }, 500
 
+   @role_required(ADMINISTRADOR)# La token es obligatoria para ejecutar este endpoint
    def get(self):
       try:
          categories = CategoryModel.query.filter_by(is_active=True)

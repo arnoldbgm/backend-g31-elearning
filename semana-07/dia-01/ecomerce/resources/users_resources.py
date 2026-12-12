@@ -4,7 +4,7 @@ from db import db
 from schemas import UserRegisterSchema, UserLoginSchema
 from models import UserModel
 import bcrypt
-
+from flask_jwt_extended import create_access_token
 class RegisterResource(Resource):
    def post(self):
       try:
@@ -73,8 +73,17 @@ class LoginResource(Resource):
                "msg": "Email o password invalido"
             }, 401
 
+         # Vamos a crear la token de nuestro usuario
+         access_token = create_access_token(identity=str(user.id),
+                                            additional_claims={
+                                               "name": user.name,
+                                               "last_name": user.last_name,
+                                               "role":user.role_id
+                                            })
+
          return {
-            "msg": "Inicio de sesion exitoso"
+            "msg": "Inicio de sesion exitoso",
+            "access_token": access_token
          }
 
       except Exception:
